@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Night Ferry — a point &amp; click tale</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="frame">
+  <canvas id="scene" width="1280" height="640" aria-label="The Night Ferry: a point and click adventure on a foggy dock"></canvas>
+  <div id="hover" class="hidden"></div>
+  <div id="dialogue" class="hidden"><span id="speaker"></span><p id="line"></p><span id="hint">click to continue ▸</span></div>
+  <div id="inventory"><span id="inv-label">Satchel</span><div id="slots"></div></div>
+  <div id="ending" class="hidden"><h1>The End</h1><p id="ending-text">The lantern burns, the horn sounds, and the moon-ferry glides out of the fog to the dock. Old Sef laughs, and dawn — at last — begins to arrive.</p><p id="ending-stats"></p><button id="again" type="button">Sail again</button></div>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>

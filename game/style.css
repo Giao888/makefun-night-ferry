@@ -1,0 +1,212 @@
+/* The Night Ferry — page chrome: a night frame around the canvas, a
+   dialogue bar, and the satchel strip. The scene itself is painted on the
+   canvas; this file only lays out the DOM around it. */
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #05080f;
+  font-family: Georgia, 'Times New Roman', serif;
+  color: #e8ddc0;
+}
+
+#frame {
+  position: relative;
+  width: 1280px;
+  height: 800px;
+  margin: 0 auto;
+  background: #0a1420;
+  overflow: hidden;
+}
+
+#scene {
+  display: block;
+  width: 1280px;
+  height: 640px;
+}
+
+#hover {
+  position: absolute;
+  z-index: 5;
+  padding: 4px 10px;
+  background: rgba(8, 16, 28, 0.92);
+  border: 1px solid #c8a860;
+  border-radius: 4px;
+  color: #ffe9a8;
+  font-size: 14px;
+  font-style: italic;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+#dialogue {
+  position: absolute;
+  left: 40px;
+  right: 40px;
+  bottom: 86px;
+  z-index: 4;
+  min-height: 76px;
+  padding: 12px 18px 10px;
+  background: rgba(6, 12, 22, 0.92);
+  border: 1px solid #8a6f45;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+#speaker {
+  color: #ffcf7d;
+  font-size: 14px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+#line {
+  margin: 6px 0 2px;
+  font-size: 19px;
+  line-height: 1.45;
+  color: #f2e8cd;
+}
+
+#hint {
+  float: right;
+  color: #8fa8b8;
+  font-size: 12px;
+  font-style: italic;
+}
+
+#inventory {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 18px;
+  background: #0d1a26;
+  border-top: 2px solid #3a2c1e;
+}
+
+#inv-label {
+  color: #c8a860;
+  font-size: 13px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+#slots {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+}
+
+.slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 108px;
+  height: 52px;
+  padding: 2px 4px;
+  background: #16283a;
+  border: 1px solid #4a5a68;
+  border-radius: 5px;
+  color: #e8ddc0;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.slot:hover {
+  border-color: #c8a860;
+}
+
+.slot.selected {
+  border-color: #ffd682;
+  background: #2a3d16;
+  box-shadow: 0 0 0 2px rgba(255, 214, 130, 0.35);
+}
+
+.slot .glyph {
+  font-size: 17px;
+  font-weight: bold;
+  color: #ffd682;
+  line-height: 1.1;
+}
+
+.slot .name {
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.inv-empty {
+  color: #7d94a6;
+  font-size: 14px;
+  font-style: italic;
+}
+
+#ending {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgba(5, 10, 18, 0.88);
+  text-align: center;
+}
+
+#ending h1 {
+  margin: 0 0 12px;
+  color: #ffd682;
+  font-size: 54px;
+  font-weight: normal;
+  letter-spacing: 0.14em;
+}
+
+#ending p {
+  max-width: 620px;
+  margin: 8px 20px;
+  font-size: 19px;
+  line-height: 1.55;
+  color: #f2e8cd;
+}
+
+#ending-stats {
+  color: #9db4c2;
+  font-size: 15px;
+  font-style: italic;
+}
+
+#again {
+  margin-top: 22px;
+  padding: 10px 26px;
+  background: #274b63;
+  border: 1px solid #c8a860;
+  border-radius: 5px;
+  color: #ffe9a8;
+  font-family: inherit;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+#again:hover {
+  background: #315d7a;
+}
+
+.hidden {
+  display: none !important;
+}
+
+#status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
